@@ -1,8 +1,8 @@
+// Must run before the testmuaiCapabilities import below, which reads
+// process.env.LT_USERNAME / LT_ACCESS_KEY at module load time.
+import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
 import { buildTestMuAiWsEndpoint, isCloudGridConfigured } from './src/utils/testmuaiCapabilities';
-
-dotenv.config();
 
 /**
  * Local (Desktop) browser projects. These run entirely on this machine
@@ -15,10 +15,13 @@ const localProjects = [
 ];
 
 /**
- * Cloud grid projects: Windows 10 + Chromium and macOS Catalina + Firefox.
+ * Cloud grid projects: Windows 10 + Chromium and macOS Sonoma + Firefox.
  * Running both together covers two different browser/OS combinations in
  * parallel. These are only registered once LT_USERNAME/LT_ACCESS_KEY are
  * present, so local runs never require cloud credentials.
+ *
+ * Note: the grid rejects Firefox + Playwright 1.62+ on macOS versions
+ * older than Sonoma, so Sonoma is used here instead of an older macOS.
  */
 const cloudProjects = isCloudGridConfigured
   ? [
@@ -42,8 +45,8 @@ const cloudProjects = isCloudGridConfigured
           connectOptions: {
             wsEndpoint: buildTestMuAiWsEndpoint({
               browserName: 'pw-firefox',
-              platform: 'macOS Catalina',
-              name: 'Selenium Playground Suite - macOS Catalina / Firefox',
+              platform: 'macOS Sonoma',
+              name: 'Selenium Playground Suite - macOS Sonoma / Firefox',
             }),
           },
         },

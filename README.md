@@ -70,7 +70,7 @@ video, network and console logging turned on. Two extra projects are
 already wired up in `playwright.config.ts`:
 
 - `testmuai:win10-chromium` - Windows 10 / Chromium
-- `testmuai:macos-firefox` - macOS Catalina / Firefox
+- `testmuai:macos-firefox` - macOS Sonoma / Firefox
 
 To use them, copy `.env.example` to `.env` and add your TestMu AI
 username and access key (find both under **Access Key** on the
